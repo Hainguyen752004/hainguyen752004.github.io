@@ -1,0 +1,123 @@
+{
+  "v": 1,
+  "list": [
+    {
+      "id": "zin",
+      "name": "Zin",
+      "kind": "haicau",
+      "color": "#4aa3f0",
+      "hat": "",
+      "line": "Chúa tể của những giấc ngủ. Biển này là của Zin, mà Zin thì đang ngủ.",
+      "say": [
+        "Khò…",
+        "Cho 5 phút nữa thôi.",
+        "Ngủ vậy chứ vẫn có 5 bài hội nghị nha.",
+        "Dậy rồi. Ủa, ngủ tiếp."
+      ],
+      "stories": [
+        {
+          "id": "z1",
+          "title": "Vì sao là hải cẩu ngủ",
+          "date": "",
+          "text": "Lúc đầu biển của mình chỉ có cá voi. Rồi thử thêm đủ loài, mỗi con một cảnh, nhìn loạn cả lên.\nCuối cùng giữ lại một bé hải cẩu chỉ biết ngủ, với một con cá voi bơi kế bên canh. Nhìn là biết ngay chủ nhà.",
+          "img": ""
+        },
+        {
+          "id": "z2",
+          "title": "Stay hungry, stay sleepy",
+          "date": "",
+          "text": "Câu gốc khuyên người ta cứ khờ dại. Mình sửa đúng một chữ thành buồn ngủ.\nĐói thì ăn, buồn ngủ thì ngủ, dậy tính tiếp.",
+          "img": ""
+        }
+      ],
+      "bio": "Nguyễn Chí Hải, gọi Zin hay Chris đều được. AI Engineer ở TP.HCM, nghiên cứu tại lab FCCS.",
+      "facts": [
+        "2 năm | đi làm về AI",
+        "1 năm | fullstack C# .NET",
+        "5 bài | hội nghị khoa học",
+        "Reviewer | hội nghị RIVF 2026"
+      ],
+      "awards": [
+        "Khuyến khích quốc gia | OLP AI Việt Nam 2025",
+        "Giải Ba miền Nam | Vòng loại OLP AI Việt Nam 2025",
+        "Giải Ba | CV Challenge 2025, Đại học Văn Lang và TopCV",
+        "Trưởng nhóm | IoT Challenge 2025 của FPT Software, cửa hàng đoán trước khách muốn mua gì",
+        "Trưởng nhóm | VietFuture 2024 của VINASA, khách bước ra khỏi cửa là tự tính tiền",
+        "Bán kết | Ra Khơi 2023, Đại học Văn Lang, game 3D chơi cùng robot UR5"
+      ],
+      "works": [
+        "Bắt lỗi giao thông | Vượt đèn đỏ, đi ngược chiều, vào vùng cấm, xem nhiều camera cùng lúc | https://github.com/Hainguyen752004/-Traffic-Violation-Detection-System-",
+        "Đọc biển số xe | YOLOv8 tìm biển số, PP-OCRv3 đọc chữ ngay trên video | https://github.com/Hainguyen752004/Real-time-license-plate-recognition-using-YOLO",
+        "Đọc ngôn ngữ ký hiệu | Nhìn tay từ A đến Z qua camera rồi ghép thành từ | https://github.com/Hainguyen752004/SIGN-LANGUAGE-RECOGNITION-PROJECT",
+        "Chatbot AI cho nhóm Zalo | Nối chatbot vào nhóm, nhớ riêng từng người | https://github.com/Hainguyen752004/bimatnho",
+        "DeepSeek học triết học | Tinh chỉnh bản 1.5B trên bộ hỏi đáp triết học tiếng Việt | https://github.com/Hainguyen752004/GenAI",
+        "Đếm xe | Đếm xe trong video giao thông rồi phân theo loại | https://github.com/Hainguyen752004/YOLO-Computer-Vision-for-Vehicle-Counting-Classification-Problem"
+      ],
+      "links": [
+        "GitHub | https://github.com/Hainguyen752004",
+        "LinkedIn | https://www.linkedin.com/in/hai-nguyen-2004ab329"
+      ],
+      "note": "Đồ làm ở công ty thì bí mật, không khoe ra được nha."
+    },
+    {
+      "id": "dennis",
+      "name": "Dennis",
+      "kind": "meo",
+      "color": "#ff9b3d",
+      "hat": "vuongmien",
+      "line": "Mê chó, mê mèo, xuống biển hoá thành mèo đuôi cá.",
+      "say": [
+        "Meo. À nhầm, gâu.",
+        "Mình đi tới đàng hoàng rồi nha.",
+        "Vương miện này không cho mượn.",
+        "Có cá không?",
+        "Dưới này nhiều cá ghê."
+      ],
+      "stories": [
+        {
+          "id": "d1",
+          "title": "Con mèo đi lùi",
+          "date": "2026-12-25",
+          "text": "Mình làm tặng Dennis một tấm ảnh bìa có con mèo cưng. Bản đầu tiên, con mèo đi lùi nguyên đoạn mà mặt vẫn rất tự tin.\nGiờ thì đi tới đàng hoàng, còn được đội thêm vương miện.",
+          "img": ""
+        },
+        {
+          "id": "d2",
+          "title": "All in clove",
+          "date": "2026-12-25",
+          "text": "ohhhh nooo bạn tui bắn Smoke tay to nhưng chỉ bắn mỗi cloveeee",
+          "img": ""
+        }
+      ]
+    },
+    {
+      "id": "tune",
+      "name": "Tune",
+      "kind": "canoc",
+      "color": "#f0475a",
+      "hat": "tainghe",
+      "line": "Cá kiếm đeo tai nghe, vừa bơi vừa lắc theo nhạc.",
+      "say": [
+        "Đang nghe nhạc, nói to lên!",
+        "Kiếm này để làm cảnh thôi.",
+        "Vào trận không?"
+      ],
+      "stories": [
+        {
+          "id": "t1",
+          "title": "Làm quen lúc đi làm",
+          "date": "2026-12-25",
+          "text": "không có gì nói hết shiettt",
+          "img": ""
+        },
+        {
+          "id": "t2",
+          "title": "Vuaa choke",
+          "date": "",
+          "text": "chokeeee",
+          "img": ""
+        }
+      ]
+    }
+  ]
+}
