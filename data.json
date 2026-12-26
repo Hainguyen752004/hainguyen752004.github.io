@@ -74,6 +74,9 @@
       "look": "foam",
       "title": "Học vấn",
       "line": "Chậm mà chắc, năm nào cũng có học bổng.",
+      "photos": [
+        "img/hoc-bong.webp | Học bổng và chứng nhận trợ giảng, năm học 2024 – 2025"
+      ],
       "say": [
         "Chậm mà chắc.",
         "Bốn năm, bốn đồng vàng.",
@@ -88,11 +91,11 @@
         "Năm 4"
       ],
       "info": [
-        "Trường | Đại học Văn Lang",
-        "Khóa | Cựu sinh viên Khóa 28",
+        "Trường | Đại học Văn Lang | Cựu sinh viên Khóa 28",
         "Khoa | Điện – Điện tử và Máy tính | Tiền thân là Khoa Công nghệ Thông tin",
         "Ngành | Công nghệ Thông tin",
-        "Chuyên ngành | Trí tuệ nhân tạo"
+        "Chuyên ngành | Trí tuệ nhân tạo",
+        "Trợ giảng | Năm học 2024 – 2025 | Toán, Linux, xử lý ảnh số và nhập môn AI"
       ]
     },
     {
@@ -104,6 +107,9 @@
       "look": "navy",
       "title": "Nghiên cứu",
       "line": "Cá kiếm, mũi nhọn của biển này.",
+      "photos": [
+        "img/rivf-2025.webp | Hội nghị quốc tế RIVF 2025 tại Đại học Văn Lang"
+      ],
       "say": [
         "Reviewer 2 khó tính đó không phải mình đâu.",
         "Chạy thêm một thí nghiệm nữa thôi.",
@@ -127,6 +133,10 @@
       "look": "navy",
       "title": "Giải thưởng",
       "line": "Đi thi cho vui, ai dè có giải.",
+      "photos": [
+        "img/giai-ba.webp | Giải Ba miền Nam, OLP AI Việt Nam 2025",
+        "img/hau-truong.webp | Hậu trường ở HUTECH"
+      ],
       "say": [
         "Vương miện này không cho mượn.",
         "Cúi đầu là rớt vương miện đó.",

@@ -43,7 +43,7 @@ $('#root').innerHTML = `<nav id="nav" aria-label="Các tầng biển"></nav>
 <canvas id="life" aria-hidden="true"></canvas>
 <main class="sea" id="sea"><div id="pane" role="tabpanel"></div><div class="gap" id="gap" hidden></div></main>
 <footer class="floor" id="p-floor" hidden><svg class="reef" viewBox="0 0 1200 290" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="in" id="end"></div></footer>
-<div id="bar" role="status"><span>Chưa lưu</span><button class="b pale" data-a="undo">Bỏ</button><button class="b hot" data-a="save">Lưu lên biển</button></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dlg"></dialog>`;
+<div id="bar" role="status"><span>Chưa lưu</span><button class="b pale" data-a="undo">Bỏ</button><button class="b hot" data-a="save">Lưu lên biển</button></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dlg"></dialog><dialog id="big" aria-label="Xem ảnh"></dialog>`;
 $('.reef').innerHTML = (() => {
   const k = (x, h, c, w = 17) =>
       `<path class="wag" style="transform-origin:50% 100%;animation-duration:${2.4 + (x % 5) * 0.3}s" d="M${x} 262c-${h * 0.16}-${h * 0.3} ${h * 0.16}-${h * 0.5} 0-${h * 0.75}s${h * 0.1}-${h * 0.2} 0-${h * 0.25}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`,
@@ -118,6 +118,31 @@ const F = (id) => D.tabs.find((f) => f.id === id),
   nth = {};
 const beast = (f) =>
   `<button class="pet ${local(f.photo) ? 'duo' : ''}" data-a="poke" data-f="${esc(f.id)}" aria-label="Chọc con vật ở ${esc(f.tab || 'đáy biển')}">${local(f.photo) ? `<img class="me" src="${esc(f.photo)}" alt="">` : ''}${f.kind === 'haicau' ? '<canvas id="seal"></canvas>' : pet(f)}<span class="say" role="status"></span></button>`;
+/* Photos sit in front of the animal; the first one shows, a click opens them all */
+const shots = (f) =>
+  some(f.photos)
+    .map(cut)
+    .filter((p) => local(p[0]));
+const album = (f) => {
+  const S = shots(f);
+  return S.length
+    ? `<div class="snaps">${S.slice(0, 2)
+        .map(
+          ([p, t], i) =>
+            `<button class="shot" data-a="zoom" data-f="${esc(f.id)}" data-i="${i}" aria-label="Xem ảnh: ${esc(t)}"><img src="${esc(p)}" alt="${esc(t)}"><span>${esc(t)}</span></button>`,
+        )
+        .reverse()
+        .join('')}${beast(f)}</div>`
+    : beast(f);
+};
+const zoom = (f, i) => {
+  const S = shots(f),
+    n = S.length,
+    [p, t] = S[(i + n) % n],
+    big = $('#big');
+  big.innerHTML = `<img src="${esc(p)}" alt="${esc(t)}"><div class="row"><b>${esc(t)}</b>${n > 1 ? `<button class="b pale" data-a="zoom" data-f="${esc(f.id)}" data-i="${(i + 1) % n}">Ảnh khác</button>` : ''}<button class="b hot" data-a="shut">Đóng</button></div>`;
+  if (!big.open) big.showModal();
+};
 function render() {
   const T = order();
   if (!T.includes(at)) at = 'top';
@@ -140,7 +165,7 @@ function render() {
   $('#end').innerHTML =
     `<div><h2>${esc(D.end.title)}</h2><p>${esc(D.end.text)}</p><div class="row"><button class="b hot" data-a="copy">Chép Discord: ${esc(D.end.discord)}</button>${btns(D.end.links)}${own ? '<button class="b pale" data-a="edit" data-f="day">Sửa</button>' : ''}</div></div><div class="last">${beast({ ...D.end, id: 'day' })}</div>`;
   $('#pane').innerHTML = f
-    ? `<section class="band ${i % 2 ? '' : 'flip'}" aria-label="${esc(f.tab)}"><div class="in"><div class="who">${beast(f)}<h2>${esc(f.title)}</h2><p>${esc(f.line)}</p><div class="row">${own ? `<button class="b hot" data-a="edit" data-f="${esc(f.id)}">Sửa mục này</button>` : ''}${next('nx1')}</div></div><div>${card(f)}${next('nx2')}</div></div></section>`
+    ? `<section class="band ${i % 2 ? '' : 'flip'}" aria-label="${esc(f.tab)}"><div class="in"><div class="who">${album(f)}<h2>${esc(f.title)}</h2><p>${esc(f.line)}</p><div class="row">${own ? `<button class="b hot" data-a="edit" data-f="${esc(f.id)}">Sửa mục này</button>` : ''}${next('nx1')}</div></div><div>${card(f)}${next('nx2')}</div></div></section>`
     : '';
   fit();
 }
@@ -215,6 +240,7 @@ const FIELDS = [
   ['hello', 'Lời chào', '', 2],
   ['title', 'Tiêu đề', '', 0],
   ['line', 'Câu bên dưới', '', 0],
+  ['photos', 'Ảnh', 'Mỗi dòng: img/ten-anh.webp | chú thích', 1],
   ['head', 'Tên bảng', '', 0],
   ['text', 'Đoạn chữ', '', 2],
   ['facts', 'Con số to', 'Mỗi dòng: 5 bài | báo hội nghị', 1],
@@ -373,6 +399,7 @@ async function useKey(b) {
     );
   }
 }
+$('#big').addEventListener('click', (e) => e.target.id === 'big' && e.target.close());
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-a]');
   if (!b) return;
@@ -396,7 +423,9 @@ document.addEventListener('click', async (e) => {
       ok = 0;
     }
     toast(ok ? 'Đã chép ' + D.end.discord : 'Tên Discord nè: ' + D.end.discord, ok ? 2600 : 7000);
-  } else if (a === 'x') dlg.close();
+  } else if (a === 'zoom') zoom(F(id), +b.dataset.i);
+  else if (a === 'shut') $('#big').close();
+  else if (a === 'x') dlg.close();
   else if (a === 'key') useKey(b);
   else if (a === 'forget') {
     try {
