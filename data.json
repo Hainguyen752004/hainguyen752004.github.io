@@ -1,41 +1,132 @@
 {
-  "v": 1,
-  "list": [
+  "v": 2,
+  "name": "Nguyễn Chí Hải",
+  "hello": "Gọi Zin hay Chris đều được. AI Engineer, thành viên FCCS Lab và là chúa tể của những giấc ngủ.",
+  "tabs": [
     {
-      "id": "zin",
-      "name": "Zin",
+      "id": "ve-minh",
+      "tab": "Về mình",
       "kind": "haicau",
       "color": "#4aa3f0",
       "hat": "",
-      "line": "Chúa tể của những giấc ngủ. Biển này là của Zin, mà Zin thì đang ngủ.",
+      "look": "gold",
+      "title": "Zin",
+      "line": "Chúa tể của những giấc ngủ. Ngủ ít hơn là còn nhiều giải nữa.",
       "say": [
         "Khò…",
         "Cho 5 phút nữa thôi.",
         "Ngủ vậy chứ vẫn có 5 bài hội nghị nha.",
         "Dậy rồi. Ủa, ngủ tiếp."
       ],
-      "stories": [
-        {
-          "id": "z1",
-          "title": "Vì sao là hải cẩu ngủ",
-          "date": "",
-          "text": "Lúc đầu biển của mình chỉ có cá voi. Rồi thử thêm đủ loài, mỗi con một cảnh, nhìn loạn cả lên.\nCuối cùng giữ lại một bé hải cẩu chỉ biết ngủ, với một con cá voi bơi kế bên canh. Nhìn là biết ngay chủ nhà.",
-          "img": ""
-        },
-        {
-          "id": "z2",
-          "title": "Stay hungry, stay sleepy",
-          "date": "",
-          "text": "Câu gốc khuyên người ta cứ khờ dại. Mình sửa đúng một chữ thành buồn ngủ.\nĐói thì ăn, buồn ngủ thì ngủ, dậy tính tiếp.",
-          "img": ""
-        }
-      ],
-      "bio": "Nguyễn Chí Hải, gọi Zin hay Chris đều được. AI Engineer ở TP.HCM, nghiên cứu tại lab FCCS.",
+      "head": "Bảng vàng của Zin",
+      "text": "AI Engineer ở TP.HCM, cựu sinh viên Đại học Văn Lang, nghiên cứu tại FCCS Lab.",
       "facts": [
         "2 năm | đi làm về AI",
-        "1 năm | fullstack C# .NET",
-        "5 bài | hội nghị khoa học",
+        "4 năm | học bổng liên tục",
+        "3 đề tài | nghiên cứu khoa học sinh viên",
+        "5 bài | báo hội nghị khoa học"
+      ],
+      "links": [
+        "GitHub | https://github.com/Hainguyen752004",
+        "LinkedIn | https://www.linkedin.com/in/hai-nguyen-2004ab329"
+      ]
+    },
+    {
+      "id": "di-lam",
+      "tab": "Đi làm",
+      "kind": "bachtuoc",
+      "color": "#a884f3",
+      "hat": "tainghe",
+      "look": "foam",
+      "title": "Đi làm",
+      "line": "Code là nghiệp, OT là nghề.",
+      "say": [
+        "Tám tay gõ phím mà vẫn OT.",
+        "Bug này của ai? Không phải của mình.",
+        "Đang họp, đừng chọc."
+      ],
+      "head": "Kinh nghiệm",
+      "years": [
+        "AI Engineer | 2 năm | Thị giác máy tính và xử lý ngôn ngữ tự nhiên",
+        "Fullstack C# .NET | 1 năm | Backend và web"
+      ],
+      "tags": [
+        "Python",
+        "PyTorch",
+        "Hugging Face",
+        "YOLO",
+        "OpenCV",
+        "PaddleOCR",
+        "FastAPI",
+        "C# .NET",
+        "PostgreSQL"
+      ],
+      "note": "Đồ làm ở công ty thì bí mật, không khoe ra được nha."
+    },
+    {
+      "id": "hoc-van",
+      "tab": "Học vấn",
+      "kind": "rua",
+      "color": "#2cc6b8",
+      "hat": "totnghiep",
+      "look": "foam",
+      "title": "Học vấn",
+      "line": "Chậm mà chắc, năm nào cũng có học bổng.",
+      "say": [
+        "Chậm mà chắc.",
+        "Bốn năm, bốn đồng vàng.",
+        "Học xong rồi, giờ ngủ được chưa?"
+      ],
+      "head": "Trường Đại học Văn Lang",
+      "streakHead": "Học bổng 4 năm liên tục",
+      "streak": [
+        "Năm 1",
+        "Năm 2",
+        "Năm 3",
+        "Năm 4"
+      ],
+      "info": [
+        "Khóa | Cựu sinh viên Khóa 28",
+        "Khoa | Điện – Điện tử và Máy tính | Tiền thân là Khoa Công nghệ Thông tin",
+        "Ngành | Công nghệ Thông tin",
+        "Chuyên ngành | Công nghệ Dữ liệu"
+      ]
+    },
+    {
+      "id": "nghien-cuu",
+      "tab": "Nghiên cứu",
+      "kind": "cakiem",
+      "color": "#4aa3f0",
+      "hat": "",
+      "look": "navy",
+      "title": "Nghiên cứu",
+      "line": "Cá kiếm, mũi nhọn của biển này.",
+      "say": [
+        "Reviewer 2 khó tính đó không phải mình đâu.",
+        "Chạy thêm một thí nghiệm nữa thôi.",
+        "Kết quả đẹp quá, chắc sai ở đâu rồi."
+      ],
+      "head": "Thành viên FCCS Lab",
+      "text": "Viện Nghiên cứu Liên ngành Xuất sắc (IAIR), Trường Đại học Văn Lang.",
+      "facts": [
+        "5 bài | báo hội nghị khoa học",
+        "3 đề tài | nghiên cứu khoa học sinh viên",
         "Reviewer | hội nghị RIVF 2026"
+      ]
+    },
+    {
+      "id": "giai-thuong",
+      "tab": "Giải thưởng",
+      "kind": "canhcut",
+      "color": "#4aa3f0",
+      "hat": "vuongmien",
+      "look": "navy",
+      "title": "Giải thưởng",
+      "line": "Đi thi cho vui, ai dè có giải.",
+      "say": [
+        "Vương miện này không cho mượn.",
+        "Cúi đầu là rớt vương miện đó.",
+        "Giải Nhất để dành lần sau."
       ],
       "awards": [
         "Khuyến khích quốc gia | OLP AI Việt Nam 2025",
@@ -44,7 +135,23 @@
         "Trưởng nhóm | IoT Challenge 2025 của FPT Software, cửa hàng đoán trước khách muốn mua gì",
         "Trưởng nhóm | VietFuture 2024 của VINASA, khách bước ra khỏi cửa là tự tính tiền",
         "Bán kết | Ra Khơi 2023, Đại học Văn Lang, game 3D chơi cùng robot UR5"
+      ]
+    },
+    {
+      "id": "du-an",
+      "tab": "Dự án",
+      "kind": "cua",
+      "color": "#ff9b3d",
+      "hat": "",
+      "look": "foam",
+      "title": "Dự án",
+      "line": "Hai cái càng, xây gì cũng được.",
+      "say": [
+        "Bấm vào dự án là mở code đó.",
+        "Chạy được là đừng đụng vô.",
+        "Đi ngang chứ không đi lùi."
       ],
+      "head": "Những thứ từng làm hồi đại học",
       "works": [
         "Bắt lỗi giao thông | Vượt đèn đỏ, đi ngược chiều, vào vùng cấm, xem nhiều camera cùng lúc | https://github.com/Hainguyen752004/-Traffic-Violation-Detection-System-",
         "Đọc biển số xe | YOLOv8 tìm biển số, PP-OCRv3 đọc chữ ngay trên video | https://github.com/Hainguyen752004/Real-time-license-plate-recognition-using-YOLO",
@@ -52,72 +159,24 @@
         "Chatbot AI cho nhóm Zalo | Nối chatbot vào nhóm, nhớ riêng từng người | https://github.com/Hainguyen752004/bimatnho",
         "DeepSeek học triết học | Tinh chỉnh bản 1.5B trên bộ hỏi đáp triết học tiếng Việt | https://github.com/Hainguyen752004/GenAI",
         "Đếm xe | Đếm xe trong video giao thông rồi phân theo loại | https://github.com/Hainguyen752004/YOLO-Computer-Vision-for-Vehicle-Counting-Classification-Problem"
-      ],
-      "links": [
-        "GitHub | https://github.com/Hainguyen752004",
-        "LinkedIn | https://www.linkedin.com/in/hai-nguyen-2004ab329"
-      ],
-      "note": "Đồ làm ở công ty thì bí mật, không khoe ra được nha."
-    },
-    {
-      "id": "dennis",
-      "name": "Dennis",
-      "kind": "meo",
-      "color": "#ff9b3d",
-      "hat": "vuongmien",
-      "line": "Mê chó, mê mèo, xuống biển hoá thành mèo đuôi cá.",
-      "say": [
-        "Meo. À nhầm, gâu.",
-        "Mình đi tới đàng hoàng rồi nha.",
-        "Vương miện này không cho mượn.",
-        "Có cá không?",
-        "Dưới này nhiều cá ghê."
-      ],
-      "stories": [
-        {
-          "id": "d1",
-          "title": "Con mèo đi lùi",
-          "date": "2026-12-25",
-          "text": "Mình làm tặng Dennis một tấm ảnh bìa có con mèo cưng. Bản đầu tiên, con mèo đi lùi nguyên đoạn mà mặt vẫn rất tự tin.\nGiờ thì đi tới đàng hoàng, còn được đội thêm vương miện.",
-          "img": ""
-        },
-        {
-          "id": "d2",
-          "title": "All in clove",
-          "date": "2026-12-25",
-          "text": "ohhhh nooo bạn tui bắn Smoke tay to nhưng chỉ bắn mỗi cloveeee",
-          "img": ""
-        }
-      ]
-    },
-    {
-      "id": "tune",
-      "name": "Tune",
-      "kind": "canoc",
-      "color": "#f0475a",
-      "hat": "tainghe",
-      "line": "Cá kiếm đeo tai nghe, vừa bơi vừa lắc theo nhạc.",
-      "say": [
-        "Đang nghe nhạc, nói to lên!",
-        "Kiếm này để làm cảnh thôi.",
-        "Vào trận không?"
-      ],
-      "stories": [
-        {
-          "id": "t1",
-          "title": "Làm quen lúc đi làm",
-          "date": "2026-12-25",
-          "text": "không có gì nói hết shiettt",
-          "img": ""
-        },
-        {
-          "id": "t2",
-          "title": "Vuaa choke",
-          "date": "",
-          "text": "chokeeee",
-          "img": ""
-        }
       ]
     }
-  ]
+  ],
+  "end": {
+    "kind": "canoc",
+    "color": "#ffd04a",
+    "hat": "",
+    "title": "Tới đáy biển rồi",
+    "text": "Rủ bắn Valorant, hỏi chuyện AI hay chỉ chào một tiếng đều được. Mình trả lời liền, trừ lúc đang ngủ.",
+    "discord": "zinzin5876",
+    "links": [
+      "GitHub | https://github.com/Hainguyen752004",
+      "LinkedIn | https://www.linkedin.com/in/hai-nguyen-2004ab329"
+    ],
+    "say": [
+      "FPS bắn trượt là chính.",
+      "Phồng lên cho ngầu thôi.",
+      "Stay hungry, stay sleepy."
+    ]
+  }
 }
