@@ -376,6 +376,41 @@ nav i {
   display: flex;
   flex-direction: column;
 }
+.pet.duo {
+  max-width: min(430px, 50vh);
+}
+.duo .me {
+  width: 100%;
+  animation: swim 7s ease-in-out infinite;
+}
+.pet.duo canvas {
+  position: absolute;
+  right: -7%;
+  bottom: -9%;
+  width: 56%;
+}
+.duo .say {
+  left: 58%;
+  top: 50%;
+}
+.top {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.top img {
+  flex: none;
+  height: 62px;
+}
+.navy .top img {
+  height: 92px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 13px 15px;
+}
+.top p {
+  margin-top: 6px;
+}
 /* One card per tab: gold to boast, foam to read, navy for the serious part */
 .card {
   background: var(--foam);
@@ -506,7 +541,7 @@ nav i {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
   gap: 16px;
-  padding: 11px 0;
+  padding: 7px 0;
   border-top: 2px solid #cfe8f6;
 }
 .info dt {

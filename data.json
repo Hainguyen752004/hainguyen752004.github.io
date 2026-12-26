@@ -2,6 +2,7 @@
   "v": 2,
   "name": "Nguyễn Chí Hải",
   "hello": "Gọi Zin hay Chris đều được. AI Engineer, thành viên FCCS Lab và là chúa tể của những giấc ngủ.",
+  "photo": "img/hai.webp",
   "tabs": [
     {
       "id": "ve-minh",
@@ -9,6 +10,7 @@
       "kind": "haicau",
       "color": "#4aa3f0",
       "hat": "",
+      "photo": "img/hai-bong-bong.webp",
       "look": "gold",
       "title": "Zin",
       "line": "Chúa tể của những giấc ngủ. Ngủ ít hơn là còn nhiều giải nữa.",
@@ -77,7 +79,7 @@
         "Bốn năm, bốn đồng vàng.",
         "Học xong rồi, giờ ngủ được chưa?"
       ],
-      "head": "Trường Đại học Văn Lang",
+      "logo": "img/vlu.svg | Trường Đại học Văn Lang",
       "streakHead": "Học bổng 4 năm liên tục",
       "streak": [
         "Năm 1",
@@ -86,10 +88,11 @@
         "Năm 4"
       ],
       "info": [
+        "Trường | Đại học Văn Lang",
         "Khóa | Cựu sinh viên Khóa 28",
         "Khoa | Điện – Điện tử và Máy tính | Tiền thân là Khoa Công nghệ Thông tin",
         "Ngành | Công nghệ Thông tin",
-        "Chuyên ngành | Công nghệ Dữ liệu"
+        "Chuyên ngành | Trí tuệ nhân tạo"
       ]
     },
     {
@@ -106,6 +109,7 @@
         "Chạy thêm một thí nghiệm nữa thôi.",
         "Kết quả đẹp quá, chắc sai ở đâu rồi."
       ],
+      "logo": "img/fccs.webp | FCCS Lab",
       "head": "Thành viên FCCS Lab",
       "text": "Viện Nghiên cứu Liên ngành Xuất sắc (IAIR), Trường Đại học Văn Lang.",
       "facts": [

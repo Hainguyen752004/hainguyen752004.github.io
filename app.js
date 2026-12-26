@@ -39,7 +39,7 @@ let D = JSON.parse(SRC),
 
 /* ---- Page ---- */
 $('#root').innerHTML = `<nav id="nav" aria-label="Các tầng biển"></nav>
-<header class="hero" id="p-top"><canvas id="top" role="img" aria-label="Bé hải cẩu đội mũ ngủ đang ngủ trên lưng cá voi, trôi trên mặt biển"></canvas><div id="hello"></div><p id="zz" class="say" role="status"></p></header>
+<header class="hero" id="p-top"><canvas id="top" role="img" aria-label="Chí Hải ngồi trên lưng cá voi giữa biển, sau lưng là bé hải cẩu đội mũ ngủ đang ngủ"></canvas><div id="hello"></div><p id="zz" class="say" role="status"></p></header>
 <canvas id="life" aria-hidden="true"></canvas>
 <main class="sea" id="sea"><div id="pane" role="tabpanel"></div><div class="gap" id="gap" hidden></div></main>
 <footer class="floor" id="p-floor" hidden><svg class="reef" viewBox="0 0 1200 290" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="in" id="end"></div></footer>
@@ -72,6 +72,7 @@ const medal = (t) => {
 };
 const some = (a) => (a || []).filter((x) => String(x).trim());
 
+const local = (p) => (/^img\/[\w.-]+$/.test(p || '') ? p : '');
 const each = (a, f) => some(a).map(cut).map(f).join('');
 const num = (t) => parseInt(t, 10) || 0;
 const PAGE = `<svg viewBox="0 0 26 32" aria-hidden="true"><path d="M3 3h13l7 7v19H3z" fill="#fff" stroke="#c41478" stroke-width="3" stroke-linejoin="round"/><path d="M8 15h10M8 20h10M8 25h6" stroke="#c41478" stroke-width="2.4" stroke-linecap="round"/></svg>`,
@@ -88,9 +89,11 @@ const btns = (a) =>
   );
 const card = (f) => {
   const most = Math.max(1, ...some(f.years).map((l) => num(cut(l)[1]))),
+    [src, alt] = cut(f.logo || ''),
     B = [
-      f.head && `<h3>${esc(f.head)}</h3>`,
-      f.text && `<p>${esc(f.text)}</p>`,
+      local(src)
+        ? `<div class="top"><img src="${esc(src)}" alt="Logo ${esc(alt)}">${f.head ? `<div><h3>${esc(f.head)}</h3><p>${esc(f.text)}</p></div>` : ''}</div>`
+        : `${f.head ? `<h3>${esc(f.head)}</h3>` : ''}${f.text ? `<p>${esc(f.text)}</p>` : ''}`,
       some(f.facts).length &&
         `<dl class="big">${each(f.facts, ([a, b]) => `<div><dt>${esc(b)}${f.look === 'navy' ? dots(a, b) : ''}</dt><dd>${esc(a)}</dd></div>`)}</dl>`,
       some(f.years).length &&
@@ -114,7 +117,7 @@ const F = (id) => D.tabs.find((f) => f.id === id),
   name = (id) => (id === 'top' ? 'Mặt biển' : id === 'day' ? 'Liên hệ' : F(id).tab),
   nth = {};
 const beast = (f) =>
-  `<button class="pet" data-a="poke" data-f="${esc(f.id)}" aria-label="Chọc con vật ở ${esc(f.tab || 'đáy biển')}">${f.kind === 'haicau' ? '<canvas id="seal"></canvas>' : pet(f)}<span class="say" role="status"></span></button>`;
+  `<button class="pet ${local(f.photo) ? 'duo' : ''}" data-a="poke" data-f="${esc(f.id)}" aria-label="Chọc con vật ở ${esc(f.tab || 'đáy biển')}">${local(f.photo) ? `<img class="me" src="${esc(f.photo)}" alt="">` : ''}${f.kind === 'haicau' ? '<canvas id="seal"></canvas>' : pet(f)}<span class="say" role="status"></span></button>`;
 function render() {
   const T = order();
   if (!T.includes(at)) at = 'top';
@@ -429,6 +432,9 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* ---- Living water ---- */
+const ME = new Image();
+ME.onload = () => fit();
+if (local(D.photo)) ME.src = D.photo;
 const cv = $('#top'),
   lf = $('#life'),
   P = Math.PI,
@@ -879,10 +885,20 @@ function top(t) {
   }
   wave(w, wl - 16 * k, t, 7 * k, 1.6);
   Fi(C.lit);
+  if (ME.complete && ME.naturalWidth) {
+    const H = 172 * k,
+      W = (H * ME.naturalWidth) / ME.naturalHeight;
+    c.save();
+    c.translate(cx + 46 * k + 9 * sin(t * 0.4), wl + 9 * k + 2 * k * sin(t * 0.8 + 1));
+    c.rotate(0.02 * sin(t * 0.8));
+    c.drawImage(ME, -W / 2, -H, W, H);
+    c.restore();
+  }
   whale(t, cx - 14 * k + 9 * sin(t * 0.4), wl + 26 * k, k * 1.12);
-  const zx = cx + 26 * k + 9 * sin(t * 0.4),
-    zy = wl - 62 * k;
-  seal(t, zx, zy, k * 0.44);
+  const ride = ME.complete && ME.naturalWidth,
+    zx = cx + (ride ? -96 : 26) * k + 9 * sin(t * 0.4),
+    zy = wl - (ride ? 54 : 62) * k;
+  seal(t, zx, zy, k * (ride ? 0.38 : 0.44));
   wave(w, wl + 14 * k, t, 8 * k, 0);
   g = c.createLinearGradient(0, wl, 0, h);
   g.addColorStop(0, alpha(C.lit, 0.34));
