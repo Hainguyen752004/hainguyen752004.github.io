@@ -74,7 +74,8 @@ const some = (a) => (a || []).filter((x) => String(x).trim());
 
 const local = (p) => (/^img\/[\w.-]+$/.test(p || '') ? p : '');
 const each = (a, f) => some(a).map(cut).map(f).join('');
-const num = (t) => parseInt(t, 10) || 0;
+/* "Hơn 1 năm" counts as a little more than 1 */
+const num = (t) => +(/\d+/.exec(t) || [0])[0] + (/hơn/i.test(t) ? 0.3 : 0);
 const PAGE = `<svg viewBox="0 0 26 32" aria-hidden="true"><path d="M3 3h13l7 7v19H3z" fill="#fff" stroke="#c41478" stroke-width="3" stroke-linejoin="round"/><path d="M8 15h10M8 20h10M8 25h6" stroke="#c41478" stroke-width="2.4" stroke-linecap="round"/></svg>`,
   FLASK = `<svg viewBox="0 0 26 32" aria-hidden="true"><path d="M9 3h8M10 3v9L3 26c-1 2 0 3 2 3h16c2 0 3-1 2-3l-7-14V3" fill="#fff" stroke="#1277b4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 21h12l3 6H4z" fill="#3fc1d8"/></svg>`,
   COIN = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#ffce40" stroke="#a8691a" stroke-width="5"/><circle cx="32" cy="32" r="20" fill="none" stroke="#e2a51f" stroke-width="3"/><path d="M32 17l4.600 9.600 10.400 1.300-7.700 7.200 2 10.400L32 40.400l-9.300 5.100 2-10.400-7.700-7.200 10.400-1.300z" fill="#a8691a"/></svg>`;
